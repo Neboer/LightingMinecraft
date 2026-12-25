@@ -136,7 +136,7 @@ async function copyToClipboard(content, key) {
           灵动<span class="hero-title__accent">Minecraft</span>
         </h1>
         <p class="hero-subtitle">
-          一个<strong>有爱</strong>的公益 Minecraft 服务器社区，在这里与伙伴一起建造、探索，把每一个想法变成方块世界里的风景。
+          一个<strong>有爱</strong>的公益 Minecraft 服务器社区
         </p>
         <div class="hero-actions">
           <button
@@ -216,7 +216,7 @@ async function copyToClipboard(content, key) {
             </span>
             <h2 id="choose-title" class="section-title">选择灵动</h2>
             <p class="section-desc">
-              不只是一个 Minecraft 服务器，更是一群热爱方块世界的人共同搭建的家园。
+              不只是一个 Minecraft 服务器，更是我们的第二故乡。
             </p>
           </header>
 
