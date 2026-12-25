@@ -1,6 +1,6 @@
 # 灵动MC 的发展历史
 
-灵动MC 的发展经历了相当长的一段时间。从 2015 年的树莓派小服，到跨越四个周目、走过十年的今天，这里简要回顾我们的发展历程。
+灵动MC 的发展经历了相当长的一段时间。从 2015 年的树莓派小服，到跨越十余年、正式开启新周目 **Sheffy** 的今天，这里简要回顾我们的发展历程。
 
 ## 时间线总览
 
@@ -83,10 +83,21 @@
   <div class="lm-tl-item">
     <div class="lm-tl-dot"></div>
     <div class="lm-tl-card">
-      <div class="lm-tl-year">2025 <span class="lm-tl-badge lm-tl-badge--accent">重启</span></div>
+      <div class="lm-tl-year">2025 <span class="lm-tl-badge">筹备</span></div>
       <ul class="lm-tl-events">
         <li>长期冷清后决定重启</li>
         <li>新篇章筹备</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lm-tl-item">
+    <div class="lm-tl-dot"></div>
+    <div class="lm-tl-card">
+      <div class="lm-tl-year">2026 <span class="lm-tl-badge lm-tl-badge--accent">新周目</span></div>
+      <ul class="lm-tl-events">
+        <li>12 月 25 日新周目 <strong>Sheffy</strong> 正式开服</li>
+        <li>k8s + GitOps 规范化全面重构</li>
+        <li>皮肤站、3D 地图、权限/领地与 QQ 互通上线</li>
       </ul>
     </div>
   </div>
@@ -171,6 +182,32 @@
 
 五月底，**Neboer** 决定让灵动MC服务器“great again”——新的篇章即将开启。截至 2025 年，灵动MC已经走过了十年的路程，服务器的存亡也在这最后一搏。
 
-:::tip 继续书写历史
-灵动MC 的第四周目仍在继续。欢迎每一位玩家参与建设，让这段历史延续下去。
+## 灵动MC 的新周目：Sheffy（2026 年 12 月 25 日起）
+
+上一周目的故事已经圆满落幕，**2026 年 12 月 25 日**，灵动MC 全新周目 **Sheffy** 正式与大家见面！
+
+这一次，**Neboer** 历时两个月的潜心打磨，没有选择“找台机器、丢个服务端进去”的老路，而是由 **UntilSoftware** 依托 **Kubernetes（k8s）+ GitOps** 技术规范，把灵动MC 从里到外重构升级成了一座功能完整、长期可维护的现代化公益生存社区——在中文公益 Minecraft 社区中，这样成体系的工程化实践也具有深远的意义。
+
+### 这一周目，你能直接感受到的“硬核技术力”
+
+我们把原本繁琐的底层工程藏在幕后，只为了让普通玩家上线时更顺滑、更安心：
+
+- **专属外置登录与皮肤站（AsterYggdrasil）**：支持在 [`ldmc-skin.neboer.site`](https://ldmc-skin.neboer.site) 统一管理账号、角色、皮肤与披风，全链路接入 **Velocity** 代理转发与 `authlib-injector` 认证，兼顾安全与流畅的联机体验。
+- **实时 3D 在线地图（BlueMap）**：无需进服，打开浏览器访问 [`ldmc-bluemap.neboer.site`](https://ldmc-bluemap.neboer.site) 就能俯瞰整个世界的建筑与地形，随时欣赏大家的最新作品。
+- **完善的权限、领地与保护体系**：搭载 **Paper** 核心、**LuckPerms** 权限体系、**Dominion** 领地与锁箱、**CoreProtect** 操作回滚，以及 **GrimAC** 与 **Anti-Xray** 等反作弊防护，让你的心血不再怕误炸和熊孩子。
+- **QQ 群实时消息同步（mcqqbot3）**：通过 **QueQiao** 桥接游戏内与 QQ 群，哪怕你今天没空上线，也能在群里实时和正在挖矿的小伙伴聊上几句。
+- **数据安全“拉满”的双重守护**：所有核心插件数据存入高可用的 **MariaDB 独立数据库（带异地备库）**，世界存档独立挂载并由 **restic 每 6 小时自动增量冷备份**；再加上 **IPv4 / IPv6 双栈接入** 与严格的 **NetworkPolicy** 网络隔离——我们用接近企业级的标准，认真守护每一座小屋和每一段回忆。
+
+![灵动MC Sheffy BlueMap 在线 3D 地图](/images/bluemap.webp)
+
+*图：灵动MC Sheffy 新周目 BlueMap 在线 3D 地图实景*
+
+### 感谢不离不弃，2027 再续征程
+
+从 2015 年的那台树莓派小服，到 2026 年底站在 k8s 集群上的全新灵动MC，这十余年里有热闹、有低谷、有散场，也有重逢。最珍贵的从来不是某一台机器有多快、某一套架构有多酷，而是无论什么时候回头看，总还有一群朋友愿意一起上线、一起建房子、一起放烟花、一起笑。
+
+**谢谢大家一直以来的不离不弃。** 上一段旅程已经温柔收尾，新一周目的灯火已经点亮。迈向 **2027 年**，我们也会继续保持这份热爱与打磨，为大家带来更稳定、更贴心、更长久的 Minecraft 生存体验，一起打造属于我们的温暖家园。
+
+:::tip 欢迎回家，继续书写历史
+新周目 **Sheffy** 已正式启程。带上你的镐子、想象力和好心情，我们游戏里见！
 :::
