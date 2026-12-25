@@ -104,7 +104,7 @@ if (!useImageBed) {
   background-position: center;
   background-repeat: repeat;
   background-size: cover;
-  padding: 48px 24px 64px;
+  padding: 116px 24px 64px;
   box-sizing: border-box;
 }
 
@@ -150,7 +150,7 @@ if (!useImageBed) {
 
 @media (max-width: 600px) {
   .stretch-screen {
-    padding: 32px 14px 48px;
+    padding: 96px 14px 48px;
   }
 
   .viewer {

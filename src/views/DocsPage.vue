@@ -114,6 +114,7 @@ function get_docs_list() {
 .docs-container {
   display: flex;
   min-height: 100vh;
+  padding-top: 84px;
   position: relative;
 }
 

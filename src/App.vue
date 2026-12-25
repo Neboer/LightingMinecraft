@@ -4,12 +4,14 @@ import MainMenu from "@/components/MainMenu.vue";
 </script>
 
 <template>
-  <main-menu></main-menu>
-  <RouterView v-slot="{ Component, route }">
-    <Transition name="page" mode="out-in">
-      <component :is="Component" :key="route.name" />
-    </Transition>
-  </RouterView>
+  <div class="app-shell">
+    <main-menu></main-menu>
+    <RouterView v-slot="{ Component, route }">
+      <Transition name="page" mode="out-in">
+        <component :is="Component" :key="route.name" />
+      </Transition>
+    </RouterView>
+  </div>
 </template>
 
 <style>
@@ -70,22 +72,19 @@ a {
   background: rgba(14, 165, 233, 0.24);
 }
 
+.app-shell {
+  min-height: 100vh;
+}
+
 .page-enter-active,
 .page-leave-active {
-  transition:
-    opacity 0.28s ease,
-    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-  will-change: opacity, transform;
+  transition: opacity 0.2s ease;
+  will-change: opacity;
 }
 
-.page-enter-from {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
+.page-enter-from,
 .page-leave-to {
   opacity: 0;
-  transform: translateY(-6px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -96,11 +95,6 @@ a {
   .page-enter-active,
   .page-leave-active {
     transition-duration: 0.01ms;
-  }
-
-  .page-enter-from,
-  .page-leave-to {
-    transform: none;
   }
 }
 </style>

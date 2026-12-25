@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
 import HomePage from "../views/HomePage.vue";
-import InfoPage from "../views/InfoPage.vue";
 import DocsPage from "@/views/DocsPage.vue";
 import PhotoGallery from "../views/PhotoGallery.vue";
 import AboutUs from "../views/AboutUs.vue";
@@ -13,11 +12,6 @@ const router = createRouter({
       path: "/",
       name: "home",
       component: HomePage,
-    },
-    {
-      path: "/info",
-      name: "info",
-      component: InfoPage,
     },
     {
       path: "/gallery",
@@ -44,6 +38,12 @@ const router = createRouter({
       ],
     },
   ],
+  // eslint-disable-next-line no-unused-vars
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition;
+    if (to.hash) return { el: to.hash, behavior: "smooth" };
+    return { top: 0 };
+  },
 });
 
 export default router;

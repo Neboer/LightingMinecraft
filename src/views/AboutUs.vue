@@ -62,32 +62,56 @@ const staffs = [
 </template>
 <style scoped>
 .background {
-  background-image: url("@/assets/images/background/minecraft-wallpaper-whatspaper-14.webp");
-  background-size: cover;
-  background-position: center;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 40px);
-  padding-top: 40px;
+  gap: 40px;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 116px 24px 72px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  background-image: linear-gradient(
+      180deg,
+      rgba(8, 12, 24, 0.72) 0%,
+      rgba(10, 16, 30, 0.56) 42%,
+      rgba(8, 12, 24, 0.34) 100%
+    ),
+    url("@/assets/images/background/minecraft-wallpaper-whatspaper-14.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 .card-list {
   display: flex;
-  max-width: 1200px;
-  margin: auto;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
 }
 .banner {
-  font: bold 3em SansSerif;
   width: fit-content;
-  margin: auto;
-  color: white;
+  margin: 0 auto;
+  font-family: SansSerif, system-ui, sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #f8fafc;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
 
 @media (max-width: 700px) {
+  .background {
+    gap: 28px;
+    padding: 96px 16px 56px;
+  }
   .card-list {
-    flex-direction: row;
-    width: 90%;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
   }
   .banner {
     font-size: 2em;

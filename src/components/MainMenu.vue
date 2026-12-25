@@ -6,17 +6,39 @@ const route = useRoute();
 const menuOpen = ref(false);
 
 const links = [
-  { to: "home", match: "home", label: "主页" },
-  { to: "info", match: "info", label: "选择灵动" },
-  { to: "gallery", match: "gallery", label: "摄影画廊" },
-  { to: "about", match: "about", label: "关于我们" },
-  { to: "docs", match: "Document", label: "帮助文档" },
+  {
+    to: { name: "home" },
+    isActive: (r) => r.name === "home" && r.hash !== "#choose",
+    label: "主页",
+  },
+  {
+    to: { path: "/", hash: "#choose" },
+    isActive: (r) => r.name === "home" && r.hash === "#choose",
+    label: "选择灵动",
+  },
+  {
+    to: { name: "gallery" },
+    isActive: (r) => r.name === "gallery",
+    label: "摄影画廊",
+  },
+  {
+    to: { name: "about" },
+    isActive: (r) => r.name === "about",
+    label: "关于我们",
+  },
+  {
+    to: { name: "docs" },
+    isActive: (r) => r.name === "Document",
+    label: "帮助文档",
+  },
 ];
 
-const hang_menu_pages = ["home", "info", "gallery", "about"];
+const isLinkActive = (link) => link.isActive(route);
+
+const hang_menu_pages = ["home", "gallery", "about"];
 const hang_menu = computed(() => hang_menu_pages.includes(route.name)); // 菜单是否悬挂，如果悬挂，则不占布局空间，否则占用布局空间
 
-const light_menu_pages = ["home", "gallery", "info", "about"];
+const light_menu_pages = ["home", "gallery", "about"];
 const light_menu = computed(() => light_menu_pages.includes(route.name)); // 菜单是否浅色显示，
 
 const toggleMenu = () => {
@@ -24,7 +46,7 @@ const toggleMenu = () => {
 };
 
 watch(
-  () => route.name,
+  () => [route.name, route.hash],
   () => {
     menuOpen.value = false;
   },
@@ -56,12 +78,12 @@ watch(
     <div class="menu-container" :class="{ open: menuOpen }">
       <nav id="menu" class="menu" aria-label="主导航">
         <ul class="menu-list">
-          <li v-for="link in links" :key="link.to">
+          <li v-for="link in links" :key="link.label">
             <router-link
-              :to="{ name: link.to }"
+              :to="link.to"
               class="link"
-              :class="{ 'link-current': route.name === link.match }"
-              :aria-current="route.name === link.match ? 'page' : undefined"
+              :class="{ 'link-current': isLinkActive(link) }"
+              :aria-current="isLinkActive(link) ? 'page' : undefined"
             >
               {{ link.label }}
             </router-link>
@@ -115,9 +137,11 @@ watch(
 }
 
 .bar-fix {
-  position: sticky;
+  position: fixed;
   top: 12px;
-  margin: 12px auto;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
 }
 
 .bar-light {
@@ -188,7 +212,7 @@ watch(
 .menu-list {
   display: flex;
   flex-direction: row;
-  gap: 2px;
+  gap: 8px;
   align-items: center;
   padding: 0;
   margin: 0;

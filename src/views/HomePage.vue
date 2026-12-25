@@ -234,17 +234,6 @@ async function copyToClipboard(content, key) {
               <p>{{ feature.description }}</p>
             </article>
           </div>
-
-          <div class="section-cta">
-            <router-link :to="{ name: 'info' }" class="btn btn-outline">
-              深入了解灵动
-              <font-awesome-icon
-                :icon="['fas', 'arrow-right']"
-                class="btn__arrow"
-                aria-hidden="true"
-              />
-            </router-link>
-          </div>
         </div>
       </section>
 
@@ -287,13 +276,49 @@ async function copyToClipboard(content, key) {
                   {{ copiedStatus.server ? "已复制" : "点击复制" }}
                 </span>
               </span>
-              <span class="info-card__label">Java 版地址</span>
+              <span class="info-card__label">服务器地址 (Java 版)</span>
               <span class="info-card__value">ldmc.neboer.site</span>
               <span class="info-card__hint">
                 {{
                   copiedStatus.server
                     ? "服务器地址已复制到剪贴板"
                     : "点击卡片复制服务器地址"
+                }}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="info-card info-card--action tone-violet"
+              :class="{ 'is-copied': copiedStatus.server6 }"
+              @click="copyToClipboard('ldmc6.neboer.site', 'server6')"
+            >
+              <span class="info-card__top">
+                <span class="icon-badge">
+                  <font-awesome-icon
+                    :icon="['fas', 'server']"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span
+                  class="copy-chip"
+                  :class="{ 'is-copied': copiedStatus.server6 }"
+                  aria-live="polite"
+                >
+                  <font-awesome-icon
+                    :icon="['fas', copiedStatus.server6 ? 'check' : 'copy']"
+                    aria-hidden="true"
+                  />
+                  {{ copiedStatus.server6 ? "已复制" : "点击复制" }}
+                </span>
+              </span>
+              <span class="info-card__label">服务器地址 (IPv6)</span>
+              <span class="info-card__value">ldmc6.neboer.site</span>
+              <span class="info-card__hint">
+                {{
+                  copiedStatus.server6
+                    ? "IPv6 服务器地址已复制到剪贴板"
+                    : "点击卡片复制 IPv6 服务器地址"
                 }}
               </span>
             </button>
@@ -396,7 +421,7 @@ async function copyToClipboard(content, key) {
             灵动Minecraft
           </div>
           <nav class="footer__nav" aria-label="页脚导航">
-            <router-link :to="{ name: 'info' }">选择灵动</router-link>
+            <a href="#choose">选择灵动</a>
             <router-link :to="{ name: 'gallery' }">摄影画廊</router-link>
             <router-link :to="{ name: 'about' }">关于我们</router-link>
             <router-link to="/docs">帮助文档</router-link>
@@ -736,34 +761,9 @@ async function copyToClipboard(content, key) {
   border-color: rgba(255, 255, 255, 0.55);
 }
 
-.btn-outline {
-  color: var(--ink);
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
-}
-
-.btn-outline:hover {
-  color: #0369a1;
-  border-color: rgba(14, 165, 233, 0.42);
-  box-shadow: 0 14px 30px rgba(14, 165, 233, 0.14);
-}
-
-.btn-outline:focus-visible {
-  outline-color: #0ea5e9;
-}
-
 .btn__external {
   font-size: 0.78em;
   opacity: 0.72;
-}
-
-.btn__arrow {
-  transition: transform 0.22s ease;
-}
-
-.btn-outline:hover .btn__arrow {
-  transform: translateX(3px);
 }
 
 /* ---------- Content surface ---------- */
@@ -797,7 +797,7 @@ async function copyToClipboard(content, key) {
 .section {
   position: relative;
   padding: clamp(64px, 8vw, 100px) 0;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 84px;
 }
 
 .choose {
@@ -1001,16 +1001,10 @@ async function copyToClipboard(content, key) {
   line-height: 1.8;
 }
 
-.section-cta {
-  display: flex;
-  justify-content: center;
-  margin-top: clamp(28px, 4vw, 40px);
-}
-
 /* ---------- Join section cards ---------- */
 .info-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 2.2vw, 24px);
   align-items: stretch;
 }
@@ -1415,7 +1409,6 @@ async function copyToClipboard(content, key) {
   }
 
   .btn,
-  .btn__arrow,
   .feature-card,
   .feature-card::before,
   .icon-badge,
@@ -1430,10 +1423,6 @@ async function copyToClipboard(content, key) {
   .feature-card:hover .icon-badge,
   .info-card--action:hover,
   .info-card--action:hover .icon-badge {
-    transform: none;
-  }
-
-  .btn-outline:hover .btn__arrow {
     transform: none;
   }
 }
