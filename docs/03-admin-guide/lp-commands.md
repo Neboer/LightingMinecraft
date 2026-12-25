@@ -3,7 +3,8 @@
 适用于 LuckPerms `5.5.95`。命令在**游戏内聊天**需以 `/lp` 开头；在 **RCON / 服务端控制台**可省略 `/`（下文统一写 `/lp`）。
 
 :::info 权限来源说明
-- **管理员（`admin` 组）**：仅被授予 `luckperms.user.info`、`luckperms.user.parent.set.newbee`、`luckperms.user.parent.set.member`、`luckperms.group.listmembers`。
+- **管理员（`admin` 组）**：仅被授予 `luckperms.user.info`、`luckperms.group.listmembers`，以及在 `newbee`/`member` 间调整玩家所需的 `luckperms.user.parent.set`、`luckperms.user.parent.set.modify.others`、`luckperms.user.parent.set.usecontext.global`、`luckperms.user.parent.set.newbee`、`luckperms.user.parent.set.member`。
+- **前置配置**：`LuckPerms/config.yml` 必须启用 `argument-based-command-permissions: true`；即使启用，`parent set` 仍需要上面 3 个前置节点（`luckperms.user.parent.set`、`luckperms.user.parent.set.modify.others` 或 `luckperms.modify.user.others`、`luckperms.user.parent.set.usecontext.global` 或 `luckperms.usecontext.global`）才能切换其他玩家。
 - **OP / RCON**：服主使用原版 `OP` 或集群 RCON/控制台，拥有完整 LuckPerms 管理能力。
 - 表中“身份”一栏标明最低执行入口。管理员在游戏内无权限时，请勿绕过，直接交由服主执行。
 :::
@@ -23,8 +24,8 @@
 
 | 命令 | 用途 | 身份 | 备注 |
 | --- | --- | --- | --- |
-| `/lp user <玩家名> parent set member` | 设为正式玩家 | **`admin` 可在游戏内执行** | 已授予 `luckperms.user.parent.set.member` |
-| `/lp user <玩家名> parent set newbee` | 设为实习玩家 | **`admin` 可在游戏内执行** | 已授予 `luckperms.user.parent.set.newbee` |
+| `/lp user <玩家名> parent set member` | 设为正式玩家 | **`admin` 可在游戏内执行** | 已授予目标组节点及 3 个前置节点；需 `argument-based-command-permissions: true` |
+| `/lp user <玩家名> parent set newbee` | 设为实习玩家 | **`admin` 可在游戏内执行** | 已授予目标组节点及 3 个前置节点；需 `argument-based-command-permissions: true` |
 | `/lp user <玩家名> parent set admin` | 设为管理员 | **仅 OP/RCON** | `admin` 已被显式禁止（`luckperms.user.parent.set.admin false`） |
 | `/lp user <玩家名> parent remove <组名>` | 移除显式组 | **仅 OP/RCON** | 可能使玩家回落到 `default` 指针 |
 | `/lp user <玩家名> parent clear` | 清空玩家显式组 | **仅 OP/RCON** | 高危，会回到 `default` 指针 |

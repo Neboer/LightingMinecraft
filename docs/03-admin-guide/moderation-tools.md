@@ -4,7 +4,7 @@
 
 | 插件 | 版本 | 主要用途 | `admin` 权限 |
 | --- | --- | --- | --- |
-| CoreProtect | `25.0` | 方块/箱子记录查询与回档 | `coreprotect.inspect / lookup / rollback / restore` |
+| CoreProtect | `25.0` | 方块/箱子记录查询与回档 | `coreprotect.coreprotect / status / help / co / inspect / lookup / rollback / restore` |
 | LibertyBans | `1.2.0-M1` | 封禁、禁言、警告与历史 | `libertybans.*` |
 | InvSee++ | `0.31.25` | 查看/编辑在线玩家背包与末影箱 | `invseeplusplus.*` |
 | InventoryRollbackPlus | `1.8.6` | 背包/末影箱备份与恢复 | `inventoryrollbackplus.*` |
@@ -17,12 +17,20 @@
 
 方块与容器操作记录查询、回滚与恢复。数据存于 `game-db` 的 `ldmc_coreprotect`。
 
+:::info 权限范围
+`admin` 组拥有 `coreprotect.coreprotect`、`coreprotect.status`、`coreprotect.help`、`coreprotect.co`、`coreprotect.inspect`、`coreprotect.lookup`、`coreprotect.rollback`、`coreprotect.restore`。`newbee` 与 `member` 未授予任何 `coreprotect.*` 节点，按默认拒绝处理，无需额外配置负向通配节点。
+:::
+
+管理员可以使用以下命令（也支持带命名空间的 `/coreprotect:inspect`、`/coreprotect:lookup` 等写法）：
+
 | 命令 | 作用 | 说明 |
 | --- | --- | --- |
 | `/co inspect`（`/co i`） | 切换检查模式 | 开启后点击方块/箱子查看最近变更记录 |
 | `/co lookup <参数>`（`/co l`） | 查询记录 | 不修改世界，先查后回档 |
 | `/co rollback <参数>`（`/co rb`） | 回滚到某时间点之前 | **会改动世界**，务必先用 `lookup` 确认范围 |
 | `/co restore <参数>`（`/co rs`） | 恢复被回滚的记录 | 撤销误操作或恢复现场 |
+| `/co status` | 查看 CoreProtect 运行状态与配置 | 只读，不修改数据 |
+| `/co help` | 查看命令帮助 | — |
 
 常用参数：`u:<玩家名>`（按操作者）、`t:<时间>`（如 `10m`、`2h`、`3d`）、`r:<半径>`（如 `r:20`）、`a:block`/`a:container`。
 

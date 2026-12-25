@@ -22,7 +22,7 @@
 | --- | --- | --- | --- |
 | 设置家的数量 | 1 个 | 5 个 | 10 个 |
 | 坐下 / 躺下 / 爬行（GSit） | ✅ | ✅ | ✅ |
-| 创建领地（Dominion） | ❌ | ✅ 最多 6 块主领地 | ✅ 可管理他人领地 |
+| 创建领地（Dominion，`/dom`） | ❌（限额 `0`，领地传送关闭） | ✅ 最多 6 块主领地，子领地不占配额，最多嵌套 3 层 | ✅ 可管理他人领地 |
 | 锁箱子 / 锁门（Bolt） | ❌ | ✅ | ✅ 可管理他人锁 |
 | 在物品展示框里放自定义图片（ImageFrame） | ❌ | ✅ | ✅ 可管理他人画框 |
 | 查方块记录 / 回滚（CoreProtect） | ❌ | ❌ | ✅ |
@@ -37,12 +37,12 @@
 
 - 服务器**没有 `ops` 分组**，服主通过 **OP + 控制台 / RCON** 执行最高权限操作。
 - `admin` 管理员只能通过 LuckPerms 管理 `newbee`、`member` 玩家，**不能修改 `admin` 分组本身**，也不能调整分组权限或使用 `lp editor`。
-- 管理员常用的工具有：领地管理、锁管理、CoreProtect 查询与回滚、封禁（LibertyBans）、查背包（InvSee++）、背包回溯（InventoryRollbackPlus）、隐身（Vanish++）、反作弊提示（GrimAC）、画框管理（ImageFrame）。
+- 管理员常用的工具有：领地管理（`/dom`）、锁管理、CoreProtect 查询与回滚、封禁（LibertyBans）、查背包（InvSee++）、背包回溯（InventoryRollbackPlus）、隐身（Vanish++）、反作弊提示（GrimAC）、画框管理（ImageFrame）。
 
 ## 常见问题
 
 :::details 为什么我不能圈地 / 锁箱子？
-如果你当前是实习玩家（`newbee`），那么 Dominion 圈地和 Bolt 锁箱尚未开放，这是正常的。等升级为正式玩家（`member`）后即可使用。
+如果你当前是实习玩家（`newbee`），那么 Dominion 领地限额为 `0`、领地传送关闭，Bolt 锁箱也尚未开放，这是正常的。等升级为正式玩家（`member`）后即可使用 `/dom`（别名 `/dominion`）圈地和 Bolt 锁箱。
 :::
 
 :::details 我的家数量不够用怎么办？

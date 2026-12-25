@@ -1,18 +1,18 @@
 # 权限体系参考
 
-本文档说明 Sheffy 周目的权限架构：**LuckPerms 5.5.95**（分组与节点）、**Dominion 4.9.10**（领地限额，`limitations/{newbee,member}.yml`）、**VaultUnlocked 2.21.1**（经济与权限桥接）。
+本文档说明 Sheffy 周目的权限架构：**LuckPerms 5.5.95**（分组与节点）、**Dominion 4.9.10-release**（领地限额，`plugins/Dominion/limitations/{newbee,member}.yml`）、**VaultUnlocked 2.21.1**（经济与权限桥接）。
 
 ## 组件与版本
 
 | 组件 | 版本 | 在权限体系中的职责 |
 | --- | --- | --- |
 | **LuckPerms** | `5.5.95` | 组、权重、继承、权限节点与玩家组分配；数据存于 `game-db` 的 `ldmc_luckperms` |
-| **Dominion** | `4.9.10` | 领地创建/管理；按组加载 `limitations/<group>.yml` 限额，使用 `dominion.limit.member` 等节点匹配限额组 |
+| **Dominion** | `4.9.10-release` | 领地创建/管理（命令根 `/dom`，别名 `/dominion`）；按组加载 `plugins/Dominion/limitations/<group>.yml` 限额，使用 `dominion.limit.member` 等节点匹配限额组 |
 | **VaultUnlocked** | `2.21.1` | 插件间的经济与权限桥接层（注册 Vault 经济/权限服务）；当前 Dominion 经济收费为关闭状态，不向玩家收费 |
 | **HuskHomes** | `4.11.2` | 家数量与传送命令权限（`huskhomes.max_homes.*` 等） |
 | **Bolt** | `1.2.37` | 锁箱/解锁节点（`bolt.lock`、`bolt.command.*`、`bolt.admin.*`） |
 | **ImageFrame** | `2026.1.7` | 自定义图片展示（`imageframe.create`、`imageframe.admin`） |
-| **CoreProtect** | `25.0` | 方块与箱子记录（`coreprotect.inspect/lookup/rollback/restore`） |
+| **CoreProtect** | `25.0` | 方块与箱子记录（`coreprotect.coreprotect`、`coreprotect.status`、`coreprotect.help`、`coreprotect.co` 及 `coreprotect.inspect/lookup/rollback/restore`） |
 
 ## 分组结构
 
@@ -24,6 +24,7 @@ flowchart LR
 ```
 
 - 组按权重生效：`admin`（80）> `member`（20）> `newbee`（10）；高权重组节点覆盖低权重组。
+- `newbee` 与 `member` 不写 `coreprotect.*` 负向通配节点：未授予即默认拒绝（例如 `/co inspect` 返回无权限）。
 - **不创建 `ops` 组**：服主/运维使用原版 `OP` + RCON/控制台。
 - `default` 不承载业务权限，仅作为新玩家默认加入的指针。
 
@@ -34,14 +35,14 @@ flowchart LR
 | **Weight** | `10` | `20` | `80` |
 | **继承** | — | `newbee` | `member` |
 | **建造/破坏** | 允许（领地外） | 允许 | 允许 + 领地管理豁免 |
-| **Dominion 创建** | 禁止（`dominion.create false`、限额 `0`） | 允许（`dominion.limit.member true`） | `dominion.admin true`（绕过限制、管理他人领地） |
-| **Dominion 限额** | 主领地 `0`、子领地深度 `0` | 主领地 `6` 个、单块 `256×256`、子领地深度 `3`、全高 `-64`～`320` | 不受限额约束 |
+| **Dominion 创建** | 禁止（`dominion.create false`、限额 `0`；见下方说明） | 允许（`dominion.limit.member true`） | `dominion.admin true`（绕过限制、管理他人领地） |
+| **Dominion 限额** | 主领地 `0`、子领地深度 `0`、领地传送关闭 | 主领地 `6` 个、水平 `256×256`（`size-max 256×384×256`，全高 `-64`～`320`）、子领地深度 `3`（子领地不占主领地配额） | 不受限额约束 |
 | **Dominion 自动清理** | — | `30` 天未上线自动清理 | 可管理他人领地 |
 | **家（HuskHomes）** | `1` 个（`huskhomes.max_homes.1 true`） | `5` 个（`huskhomes.max_homes.5 true`） | `10` 个 + `tp` / `tphere` / `tppos` |
 | **Bolt 锁箱** | 禁止（`bolt.lock false`、`bolt.command.lock/unlock false`） | 允许锁箱与授权（`bolt.lock true`） | `bolt.admin.* true`（强制检查/开箱/解锁） |
 | **GSit** | 允许（`gsit.use true`） | 允许 | 允许 |
 | **ImageFrame** | 禁止（`imageframe.create/admin false`） | 允许创建（`imageframe.create true`） | 允许 + `imageframe.admin true` |
-| **CoreProtect** | 禁止（`coreprotect.* false`） | 禁止（`coreprotect.* false`） | `inspect` / `lookup` / `rollback` / `restore` |
+| **CoreProtect** | 禁止（未授予任何 `coreprotect.*` 节点，默认拒绝） | 禁止（未授予任何 `coreprotect.*` 节点，默认拒绝） | `coreprotect.coreprotect` / `status` / `help` / `co` / `inspect` / `lookup` / `rollback` / `restore` |
 | **LibertyBans** | — | — | `libertybans.*`（封禁/禁言/警告/历史） |
 | **InvSee++ / InventoryRollbackPlus** | — | — | `invseeplusplus.*` / `inventoryrollbackplus.*` |
 | **Vanish++ / GrimAC** | — | — | `vanishpp.*`；`grim.alerts`、`grim.verbose` |
@@ -49,7 +50,7 @@ flowchart LR
 
 ## Dominion 限额细节
 
-Dominion 通过 LuckPerms 节点匹配限额文件（`limitations/member.yml`、`limitations/newbee.yml`）：
+Dominion 按 LuckPerms 节点匹配 `plugins/Dominion/limitations/` 下的限额文件（`member.yml`、`newbee.yml`），这两个文件随 GitOps `ldmc-plugin-configs` 同步到服务器；调整限额应修改源文件并经 GitOps 应用，而不是只改运行中的文件。
 
 | 字段 | `member.yml` | `newbee.yml` |
 | --- | --- | --- |
@@ -59,11 +60,15 @@ Dominion 通过 LuckPerms 节点匹配限额文件（`limitations/member.yml`、
 | `amount-all-over-the-world` | `6` | `0` |
 | `do-not-count-subs` | `true`（子领地不占主领地配额） | `false` |
 | `world-limitations.default.amount` | `6` | `0` |
-| `size-max-x / y / z` | `256 × 384 × 256` | `0 / 0 / 0` |
+| `size-max-x / y / z` | `256 × 384 × 256`（水平 `256×256`，全高 `-64`～`320`） | `0 / 0 / 0` |
 | `size-min-x / y / z` | `4 × 4 × 4` | `4 × 4 × 4` |
 | `max-sub-dominion-depth` | `3` | `0` |
 | `no-lower-than` / `no-higher-than` | `-64` / `320` | `-64` / `320` |
 | `auto-include-vertical` | `true`（全高圈地） | `false` |
+
+:::note Dominion 限额文件说明
+`member` 与 `newbee` 的领地数量、尺寸、子领地深度与传送开关均以上表对应文件为准；`30` 天不活跃自动清理由 `plugins/Dominion/config.yml` 的 `auto-clean-after-days` 控制（同样随 GitOps 同步）。管理员通过 `dominion.admin` 可绕过限额并管理他人领地。
+:::
 
 :::info 经济说明
 Dominion 的 `economy.enable` 在两个限额文件中均为 `false`，`price-per-block` 与 `refund-rate` 均为 `0`。VaultUnlocked 作为 Vault 经济/权限桥接已就位，但当前阶段领地不收费。
@@ -73,9 +78,20 @@ Dominion 的 `economy.enable` 在两个限额文件中均为 `false`，`price-pe
 
 `admin` 组由服主在 GitOps 权限脚本中定义，与 LuckPerms 相关的节点如下：
 
+管理员的 `parent set` 能生效还依赖 LuckPerms `config.yml` 中的 `argument-based-command-permissions: true`（否则参数级权限节点不生效）。开启后，在 `newbee`/`member` 之间切换其他玩家还需以下前置节点，缺少任一节点命令都会被拒绝：
+
+| 前置节点 | 说明 |
+| --- | --- |
+| `luckperms.user.parent.set` | 允许执行 `parent set` 子命令 |
+| `luckperms.user.parent.set.modify.others`（或 `luckperms.modify.user.others`） | 允许修改其他玩家的组 |
+| `luckperms.user.parent.set.usecontext.global`（或 `luckperms.usecontext.global`） | 允许在全局上下文执行 |
+
 | 节点 | 值 | 说明 |
 | --- | --- | --- |
 | `luckperms.user.info` | `true` | 查看玩家组与继承 |
+| `luckperms.user.parent.set` | `true` | 前置：允许执行 `parent set` |
+| `luckperms.user.parent.set.modify.others` | `true` | 前置：允许修改其他玩家（等效 `luckperms.modify.user.others`） |
+| `luckperms.user.parent.set.usecontext.global` | `true` | 前置：允许全局上下文（等效 `luckperms.usecontext.global`） |
 | `luckperms.user.parent.set.newbee` | `true` | 将玩家设为实习玩家 |
 | `luckperms.user.parent.set.member` | `true` | 将玩家设为正式玩家 |
 | `luckperms.group.listmembers` | `true` | 查看组成员列表 |
