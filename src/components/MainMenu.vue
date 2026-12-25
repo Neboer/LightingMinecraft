@@ -26,11 +26,6 @@ const links = [
     isActive: (r) => r.name === "about",
     label: "关于我们",
   },
-  {
-    to: { name: "docs" },
-    isActive: (r) => r.name === "Document",
-    label: "帮助文档",
-  },
 ];
 
 const isLinkActive = (link) => link.isActive(route);
@@ -87,6 +82,21 @@ watch(
             >
               {{ link.label }}
             </router-link>
+          </li>
+          <li>
+            <a
+              href="/docs/"
+              class="link"
+              :class="{ 'link-current': route.path.startsWith('/docs') }"
+              :aria-current="route.path.startsWith('/docs') ? 'page' : undefined"
+            >
+              <span>帮助文档</span>
+              <font-awesome-icon
+                :icon="['fas', 'fa-up-right-from-square']"
+                style="font-size: 0.72em; opacity: 0.75; margin-left: 4px"
+                aria-hidden="true"
+              />
+            </a>
           </li>
           <li class="menu-divider" aria-hidden="true"></li>
           <li class="menu-cta-item">

@@ -1,0 +1,19 @@
+{
+  "name": "LightingMCDocs",
+  "version": "1.0.0",
+  "description": "docs for lightingmc v2",
+  "main": "index.js",
+  "author": "Neboer",
+  "license": "MIT",
+  "private": false,
+  "devDependencies": {
+    "mermaid": "^11.17.2",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  },
+  "scripts": {
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview"
+  }
+}

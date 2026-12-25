@@ -1,0 +1,161 @@
+:root {
+  --vp-layout-max-width: 1680px;
+}
+
+/* Widen main doc content area on desktop so tables and Mermaid diagrams fit cleanly */
+@media (min-width: 1280px) {
+  .VPDoc:not(.has-sidebar) .container,
+  .VPDoc:not(.has-sidebar) .content {
+    max-width: 1280px !important;
+  }
+
+  .VPDoc .content-container {
+    max-width: 1040px !important;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1279px) {
+  .VPDoc .content-container {
+    max-width: 860px !important;
+  }
+}
+
+/* Mermaid diagrams: keep text readable on desktop, scrollable on narrow mobile */
+.mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .mermaid {
+    justify-content: flex-start;
+  }
+
+  .mermaid svg {
+    max-width: none;
+    min-width: 520px;
+  }
+}
+
+/* Tables: full width on desktop, clean horizontal scroll on narrow screens */
+.vp-doc table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Clean vertical timeline (used in 01-about/history.md) */
+.lm-timeline {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+  padding-left: 1.75rem;
+}
+
+.lm-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.45rem;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    var(--vp-c-brand-1),
+    var(--vp-c-divider)
+  );
+}
+
+.lm-tl-item {
+  position: relative;
+}
+
+.lm-tl-dot {
+  position: absolute;
+  top: 1.05rem;
+  left: -1.55rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--vp-c-brand-1);
+  box-shadow: 0 0 0 4px var(--vp-c-bg);
+}
+
+.lm-tl-card {
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.lm-tl-card:hover {
+  transform: translateX(4px);
+  border-color: var(--vp-c-brand-soft);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.lm-tl-year {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.lm-tl-badge {
+  padding: 0.1rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-default-soft);
+}
+
+.lm-tl-badge--accent {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.lm-tl-events {
+  margin: 0.45rem 0 0 !important;
+  padding-left: 1.1rem !important;
+  color: var(--vp-c-text-2);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.lm-tl-events li {
+  margin: 0.15rem 0 !important;
+}
+
+@media (max-width: 640px) {
+  .lm-timeline {
+    padding-left: 1.5rem;
+  }
+
+  .lm-tl-dot {
+    left: -1.32rem;
+  }
+
+  .lm-tl-card {
+    padding: 0.75rem 0.95rem;
+  }
+}

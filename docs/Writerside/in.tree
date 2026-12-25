@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE instance-profile
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/product-profile.dtd">
+
+<instance-profile id="in"
+                  name="instanceName" start-page="index.md">
+
+    <toc-element toc-title="About">
+        <toc-element topic="Website.md"/>
+        <toc-element topic="TermsOfService.md"/>
+        <toc-element topic="index.md"/>
+        <toc-element topic="History.md"/>
+    </toc-element>
+    <toc-element toc-title="PlayerGuide">
+        <toc-element topic="TeleportSystem.md"/>
+        <toc-element topic="JavaLoginHelp.md"/>
+        <toc-element topic="PlayerGuide_index.md"/>
+        <toc-element topic="FriendSystem.md"/>
+        <toc-element topic="BedrockLoginHelp.md"/>
+        <toc-element toc-title="UniqueGamePlayFeatures">
+            <toc-element topic="Medal.md"/>
+            <toc-element topic="UniqueGamePlayFeatures_index.md"/>
+            <toc-element toc-title="MusicPack">
+                <toc-element topic="Usage.md"/>
+                <toc-element topic="List.md"/>
+                <toc-element topic="MusicPack_index.md"/>
+            </toc-element>
+        </toc-element>
+    </toc-element>
+</instance-profile>

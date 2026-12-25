@@ -1,11 +1,11 @@
 {
   "name": "lightingminecraft",
-  "version": "2.1.2",
+  "version": "3.0.0",
   "license": "GPL-3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && pnpm --dir docs run docs:build",
     "preview": "vite preview --port 4173",
     "test:unit": "vitest --environment jsdom",
     "lint": "eslint . --fix"

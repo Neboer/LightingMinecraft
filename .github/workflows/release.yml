@@ -1,0 +1,70 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to build and upload assets for"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --dir docs install --frozen-lockfile
+
+      - name: Build hybrid site (Vue + VitePress)
+        run: pnpm run build
+
+      - name: Verify build output
+        run: |
+          test -f dist/index.html
+          test -f dist/docs/index.html
+          test -f dist/docs/01-about/index.html
+          test -f dist/docs/02-player-guide/index.html
+          test -f dist/docs/03-admin-guide/index.html
+
+      - name: Package release archive
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          ARCHIVE="lightingminecraft-${TAG}.tar.gz"
+          tar -czf "${ARCHIVE}" -C dist .
+          sha256sum "${ARCHIVE}" > "${ARCHIVE}.sha256"
+          echo "ARCHIVE=${ARCHIVE}" >> "$GITHUB_ENV"
+
+      - name: Upload archive to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if ! gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release create "${TAG}" --generate-notes --title "${TAG}"
+          fi
+          gh release upload "${TAG}" "${ARCHIVE}" "${ARCHIVE}.sha256" --clobber

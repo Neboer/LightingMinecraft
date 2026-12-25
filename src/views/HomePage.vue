@@ -424,7 +424,7 @@ async function copyToClipboard(content, key) {
             <a href="#choose">选择灵动</a>
             <router-link :to="{ name: 'gallery' }">摄影画廊</router-link>
             <router-link :to="{ name: 'about' }">关于我们</router-link>
-            <router-link to="/docs">帮助文档</router-link>
+            <a href="/docs/">帮助文档</a>
           </nav>
           <p class="footer__copy">有爱的公益 Minecraft 服务器社区</p>
         </div>

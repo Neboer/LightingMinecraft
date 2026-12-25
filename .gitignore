@@ -9,10 +9,11 @@ lerna-debug.log*
 
 node_modules
 docs/node_modules
+docs/.vitepress/cache
+docs/.vitepress/dist
+docs/.idea
 .DS_Store
 dist
-docs/src/.vuepress/dist
-docs2
 dist-ssr
 coverage
 *.local
