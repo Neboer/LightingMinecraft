@@ -23,8 +23,20 @@ import {
   faLock,
   faLongArrowRight,
   faExclamationCircle,
+  faHeart,
+  faCopy,
+  faCheck,
+  faRightToBracket,
+  faUpRightFromSquare,
+  faArrowRight,
+  faRocket,
+  faCube,
+  faUsers,
+  faShieldHalved,
+  faComments,
+  faCalendarDays,
 } from "@fortawesome/free-solid-svg-icons";
-import { faQq } from "@fortawesome/free-brands-svg-icons";
+import { faQq, faJava } from "@fortawesome/free-brands-svg-icons";
 
 library.add(
   faServer,
@@ -38,7 +50,20 @@ library.add(
   faUser,
   faLock,
   faLongArrowRight,
-  faExclamationCircle
+  faExclamationCircle,
+  faHeart,
+  faCopy,
+  faCheck,
+  faRightToBracket,
+  faUpRightFromSquare,
+  faArrowRight,
+  faRocket,
+  faCube,
+  faUsers,
+  faShieldHalved,
+  faComments,
+  faCalendarDays,
+  faJava
 );
 
 const app = createApp(App);

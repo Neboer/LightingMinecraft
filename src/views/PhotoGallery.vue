@@ -58,7 +58,10 @@ if (!useImageBed) {
 
 <template>
   <div class="stretch-screen">
-    <h2 class="title">灵动MC风景画廊</h2>
+    <header class="page-header">
+      <h2 class="title">灵动MC风景画廊</h2>
+      <p class="subtitle">记录灵动MC世界的每一处风景</p>
+    </header>
     <div ref="galleryEl" class="viewer">
       <template v-if="useImageBed">
         <gallery-frame
@@ -90,42 +93,69 @@ if (!useImageBed) {
 </style>
 
 <style scoped>
-.title {
-  width: fit-content;
-  margin: 10px auto;
-  font: bold 3em SansSerif;
-  color: white;
-}
-
 .stretch-screen {
-  background-image: url("@/assets/images/background/wood_planks.jpg");
+  min-height: 100%;
+  background-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.45),
+      rgba(0, 0, 0, 0.25)
+    ),
+    url("@/assets/images/background/wood_planks.jpg");
   background-position: center;
   background-repeat: repeat;
-  padding-top: 35px;
+  background-size: cover;
+  padding: 48px 24px 64px;
+  box-sizing: border-box;
+}
+
+.page-header {
+  max-width: 1280px;
+  margin: 0 auto 32px;
+  padding: 0 4px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.subtitle {
+  margin: 10px auto 0;
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
 }
 
 .viewer {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
 }
-</style>
 
-<style scoped>
-@media (max-width: 1560px) {
+@media (min-width: 900px) {
   .viewer {
-    flex-direction: column;
-    flex-wrap: unset;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
   }
 }
 
-@media (max-width: 1300px) {
-  .event-item {
-    width: 95%;
+@media (max-width: 600px) {
+  .stretch-screen {
+    padding: 32px 14px 48px;
   }
 
-  .title {
-    font: bold 2.5em SansSerif;
+  .viewer {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 </style>
