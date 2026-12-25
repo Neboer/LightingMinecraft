@@ -1,6 +1,5 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import useClipboard from 'vue-clipboard3'
 import SellerCard from "@/components/SellerCard.vue";
 import Museum4K from "@/assets/images/background/Museum_4K_low.mp4";
 import Museum1080P from "@/assets/images/background/Museum_1080P_low.mp4";
@@ -9,8 +8,6 @@ import MuseumWebp from "@/assets/images/background/Museum.webp";
 const currentVideo = ref('');
 const copiedStatus = ref({})
 
-const { toClipboard } = useClipboard()
-const copied = ref(false);
 
 onMounted(() => {
   setVideoBasedOnDevice();
@@ -39,7 +36,7 @@ function setVideoBasedOnDevice() {
 
 async function copyToClipboard(content, key) {
   try {
-    await toClipboard(content)
+    await navigator.clipboard.writeText(content)
     copiedStatus.value[key] = true
     setTimeout(() => {
       copiedStatus.value[key] = false

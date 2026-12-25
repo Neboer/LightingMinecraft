@@ -40,7 +40,7 @@ const loadDocument = async () => {
     // 使用动态导入
     const content = await import(`@/docs/${props.docName}.md?raw`);
     renderedContent.value = md.render(content.default);
-  } catch (error) {
+  } catch {
     renderedContent.value = `<div class="error">文档未找到: ${props.docName}</div>`;
   }
 };

@@ -11,7 +11,6 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
-  optimizeDeps: { include: ["lodash.throttle", "lodash.orderby"] },
   // build: {
   //   sourcemap: true, // Set to true to enable, false to disable
   // },

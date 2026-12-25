@@ -4,12 +4,26 @@ import full_gallery_files from "@/assets/images/gallery/gallery_files.json";
 
 import GalleryFrame from "@/components/GalleryFrame.vue";
 import { imageBedPrefix, useImageBed } from "@/config.json";
-import Lightgallery from "lightgallery/vue";
+import lightGallery from "lightgallery";
 import lgThumbnail from "lightgallery/plugins/thumbnail";
 import lgZoom from "lightgallery/plugins/zoom";
 
 // 新增：本地图片引入与处理
-import { computed } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+
+const galleryEl = ref(null);
+let galleryInstance;
+
+onMounted(() => {
+  galleryInstance = lightGallery(galleryEl.value, {
+    speed: 500,
+    plugins: [lgThumbnail, lgZoom],
+  });
+});
+
+onBeforeUnmount(() => {
+  galleryInstance?.destroy();
+});
 
 let galleryData = computed(() => []);
 if (!useImageBed) {
@@ -45,10 +59,7 @@ if (!useImageBed) {
 <template>
   <div class="stretch-screen">
     <h2 class="title">灵动MC风景画廊</h2>
-    <Lightgallery
-      :settings="{ speed: 500, plugins: [lgThumbnail, lgZoom] }"
-      class="viewer"
-    >
+    <div ref="galleryEl" class="viewer">
       <template v-if="useImageBed">
         <gallery-frame
           v-for="(image_info, index) in full_gallery"
@@ -69,7 +80,7 @@ if (!useImageBed) {
           :thumbnail="image_info.thumbnail"
         ></gallery-frame>
       </template>
-    </Lightgallery>
+    </div>
   </div>
 </template>
 <style>
