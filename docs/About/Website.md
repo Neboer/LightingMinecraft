@@ -1,7 +1,7 @@
 # 关于本站
 欢迎您访问灵动MC的官方网站。
 
-本网站基于开源项目LightingMC V2.1.2部署，其中LightingMC是由Neboer开发的开源软件。
+本网站基于开源项目LightingMC最新版部署，其中LightingMC是由Neboer开发的开源软件。
 
 # 版权声明
 网站的内容来自大家的贡献。网站的原创文字、图片等均遵守CC-BY 2.0协议发布。
