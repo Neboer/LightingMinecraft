@@ -31,7 +31,7 @@ flowchart LR
 | 账号 / 皮肤站 | `https://ldmc-skin.neboer.site` | 外置登录与皮肤管理 |
 | 在线地图 | `https://ldmc-bluemap.neboer.site` | 网页查看世界与玩家位置 |
 
-:::info 仅支持 Java 版
+::: info 仅支持 Java 版
 灵动MC 当前**仅开放 Java 版（Java Edition）**，使用正版或外置登录客户端即可进入。基岩版（Bedrock / 手机 / 主机）暂未接入，不需要安装额外的转换工具。
 :::
 
@@ -45,8 +45,10 @@ flowchart LR
 
 > 官方 QQ 交流群：**`239434096`**
 
-:::tip 第一次进服先做这三件事
+::: tip 第一次进服先做这三件事
+
 1. 按 `T` 打开聊天框，输入 `/sethome` 设置第一个家
 2. 阅读 `/menu` 或使用 `/help` 查看当前可用命令
 3. 圈好第一块地或锁好第一个箱子，再开始大规模建造
+
 :::

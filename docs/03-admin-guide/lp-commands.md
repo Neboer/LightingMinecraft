@@ -2,7 +2,7 @@
 
 适用于 LuckPerms `5.5.95`。命令在**游戏内聊天**需以 `/lp` 开头；在 **RCON / 服务端控制台**可省略 `/`（下文统一写 `/lp`）。
 
-:::info 权限来源说明
+::: info 权限来源说明
 - **管理员（`admin` 组）**：仅被授予 `luckperms.user.info`、`luckperms.group.listmembers`，以及在 `newbee`/`member` 间调整玩家所需的 `luckperms.user.parent.set`、`luckperms.user.parent.set.modify.others`、`luckperms.user.parent.set.usecontext.global`、`luckperms.user.parent.set.newbee`、`luckperms.user.parent.set.member`。
 - **前置配置**：`LuckPerms/config.yml` 必须启用 `argument-based-command-permissions: true`；即使启用，`parent set` 仍需要上面 3 个前置节点（`luckperms.user.parent.set`、`luckperms.user.parent.set.modify.others` 或 `luckperms.modify.user.others`、`luckperms.user.parent.set.usecontext.global` 或 `luckperms.usecontext.global`）才能切换其他玩家。
 - **OP / RCON**：服主使用原版 `OP` 或集群 RCON/控制台，拥有完整 LuckPerms 管理能力。
@@ -30,7 +30,7 @@
 | `/lp user <玩家名> parent remove <组名>` | 移除显式组 | **仅 OP/RCON** | 可能使玩家回落到 `default` 指针 |
 | `/lp user <玩家名> parent clear` | 清空玩家显式组 | **仅 OP/RCON** | 高危，会回到 `default` 指针 |
 
-:::tip `parent set` 与继承
+::: tip `parent set` 与继承
 `parent set` 会替换玩家当前的显式组。由于 `admin → member → newbee`、`member → newbee` 的继承链，管理员只需在 `newbee` 与 `member` 之间切换；将玩家设为 `member` 后自动继承 `newbee` 的基础权限。
 :::
 
@@ -52,7 +52,7 @@
 | `/lp verbose on <玩家名>` | 实时显示该玩家触发的权限判断与来源组 | **OP/RCON**（未授予 `admin`） |
 | `/lp verbose off` | 停止追踪 | **OP/RCON** |
 
-:::warning 性能提示
+::: warning 性能提示
 `verbose` 输出量大，仅针对单名玩家短时开启，排查完成后立即关闭。
 :::
 
@@ -73,7 +73,7 @@
 
 ## 禁止操作与反例
 
-:::warning 管理员请勿执行
+::: warning 管理员请勿执行
 - `/lp group <组名> permission set ...` —— 编辑组权限，已被 `luckperms.group.permission.* false` 拒绝。
 - `/lp group <组名> parent set ...` —— 修改继承，已被 `luckperms.group.parent.* false` 拒绝。
 - `/lp user <玩家名> parent set admin` / `parent add admin` —— 提权，已被显式拒绝。
@@ -98,6 +98,6 @@
 /lp verbose on Steve
 ```
 
-:::tip 变更后复核
+::: tip 变更后复核
 每次组调整后，用 `/lp user <玩家名> info` 确认当前组与继承链符合预期；涉及 `default` 指针切换时，按[权限体系参考](permissions-reference.md)先迁移老玩家。
 :::

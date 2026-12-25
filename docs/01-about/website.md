@@ -13,7 +13,7 @@
 | 皮肤站 / 鉴权 | `https://ldmc-skin.neboer.site` | AsterYggdrasil 外置登录与皮肤管理 |
 | 卫星地图 | `https://ldmc-bluemap.neboer.site` | BlueMap 网页卫星地图 |
 
-:::info 关于外置登录
+::: info 关于外置登录
 服务器使用 AsterYggdrasil 提供的外置登录（Yggdrasil API），玩家需在皮肤站注册账号，并在启动器中通过 `authlib-injector` 配置认证服务器地址后才能进入游戏。详细步骤见 [玩家指南](../02-player-guide/)。
 :::
 

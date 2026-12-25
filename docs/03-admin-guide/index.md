@@ -2,7 +2,7 @@
 
 本指南面向灵动MC（LDMC）Sheffy 周目的**运营管理员**，说明管理职责边界、权限架构、LuckPerms 操作与常用管理插件命令。
 
-:::info 适用版本
+::: info 适用版本
 服务端：Paper `26.3` build `277`（Java 25），Velocity 入口代理，**仅 Java Edition**（当前未部署 Bedrock 互通）。外置登录与皮肤站：`https://ldmc-skin.neboer.site`。
 :::
 
@@ -36,7 +36,7 @@
 
 ### 禁止做
 
-:::warning 明确禁止
+::: warning 明确禁止
 以下操作仅限服主/运维，管理员在游戏内执行会被 LuckPerms 拒绝：
 
 - 编辑 `admin` 组、`default` 组或任何组的权限节点；
@@ -72,6 +72,6 @@ flowchart TD
 - [LuckPerms 命令速查](lp-commands.md)：哪些命令 `admin` 可执行，哪些必须走 OP/RCON
 - [管理插件速查](moderation-tools.md)：CoreProtect、LibertyBans、InvSee++、InventoryRollbackPlus、Vanish++、Maintenance、GrimAC、TabTPS
 
-:::tip 公共信息
+::: tip 公共信息
 玩家接入地址：`ldmc.neboer.site`（IPv4）/ `ldmc6.neboer.site`（IPv6）；皮肤站：`https://ldmc-skin.neboer.site`；在线地图：`https://ldmc-bluemap.neboer.site`。
 :::

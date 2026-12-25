@@ -66,11 +66,11 @@ Dominion 按 LuckPerms 节点匹配 `plugins/Dominion/limitations/` 下的限额
 | `no-lower-than` / `no-higher-than` | `-64` / `320` | `-64` / `320` |
 | `auto-include-vertical` | `true`（全高圈地） | `false` |
 
-:::note Dominion 限额文件说明
+::: info Dominion 限额文件说明
 `member` 与 `newbee` 的领地数量、尺寸、子领地深度与传送开关均以上表对应文件为准；`30` 天不活跃自动清理由 `plugins/Dominion/config.yml` 的 `auto-clean-after-days` 控制（同样随 GitOps 同步）。管理员通过 `dominion.admin` 可绕过限额并管理他人领地。
 :::
 
-:::info 经济说明
+::: info 经济说明
 Dominion 的 `economy.enable` 在两个限额文件中均为 `false`，`price-per-block` 与 `refund-rate` 均为 `0`。VaultUnlocked 作为 Vault 经济/权限桥接已就位，但当前阶段领地不收费。
 :::
 
@@ -102,7 +102,7 @@ Dominion 的 `economy.enable` 在两个限额文件中均为 `false`，`price-pe
 | `luckperms.editor` | `false` | 禁止 Web 编辑器 |
 | `luckperms.bulkupdate` | `false` | 禁止批量更新 |
 
-:::warning 继承注意
+::: warning 继承注意
 `admin` 继承自 `member`，因此上表 `false` 节点会**显式覆盖**继承来的权限，确保即使后续 `member` 被加入类似节点，管理员仍无法越权。
 :::
 
@@ -112,7 +112,7 @@ Dominion 的 `economy.enable` 在两个限额文件中均为 `false`，`price-pe
 
 ### 切换为 `newbee`（实习玩家）
 
-:::warning 安全迁移提醒
+::: warning 安全迁移提醒
 将 `default` 指向 `newbee` 后，所有**未显式分配组**的玩家会立即被降级为实习玩家。务必先为现有老玩家显式设置 `member`，再切换指针，避免无差别降级。
 :::
 
@@ -148,6 +148,6 @@ lp group default parent set member
 3. **越权风险**：编辑器可绕过 `admin` 组的禁止节点，直接改 `admin` 组或任意权限，破坏“管理员只管 `newbee`/`member`”的边界。
 4. **审计与回滚**：Git 提交比编辑器链接更易审计、对比与回滚。
 
-:::tip 正确流程
+::: tip 正确流程
 需要变更组权限时：修改仓库 `groups-commands.txt`（必要时同步导出快照）→ 提交审阅 → 服主通过 RCON 逐行执行 → 在游戏内用 `/lp user <玩家> info` 验证。
 :::

@@ -17,7 +17,7 @@
 
 方块与容器操作记录查询、回滚与恢复。数据存于 `game-db` 的 `ldmc_coreprotect`。
 
-:::info 权限范围
+::: info 权限范围
 `admin` 组拥有 `coreprotect.coreprotect`、`coreprotect.status`、`coreprotect.help`、`coreprotect.co`、`coreprotect.inspect`、`coreprotect.lookup`、`coreprotect.rollback`、`coreprotect.restore`。`newbee` 与 `member` 未授予任何 `coreprotect.*` 节点，按默认拒绝处理，无需额外配置负向通配节点。
 :::
 
@@ -43,7 +43,7 @@
 /co restore u:Griefer t:2h r:30
 ```
 
-:::warning 回档前先取证
+::: warning 回档前先取证
 1. 用 `/co lookup` 确认时间、半径与操作者，必要时截图留证。
 2. 大范围回档优先询问服主，避免波及正常玩家的建筑或箱子。
 3. 回档后可立即用 `/co restore` 反向恢复，但不要把它当作“试错”手段反复操作。
@@ -66,7 +66,7 @@
 
 时长格式示例：`30m`、`2h`、`7d`。
 
-:::tip 处理建议
+::: tip 处理建议
 - 封禁/禁言原因写明具体行为，便于后续复核与申诉。
 - 同玩家多次违规先看 `/history`，再决定是否升级处罚。
 - 解除处罚前确认记录与原因，避免误放行。
@@ -84,7 +84,7 @@
 /endersee <玩家名>
 ```
 
-:::info 使用边界
+::: info 使用边界
 - 仅用于**核查与处理欺诈/误丢物品等纠纷**，操作时尽量有其他管理员知晓。
 - 修改背包前先确认玩家状态（在线、是否正在交易/移动物品），避免与插件保存冲突。
 :::
@@ -108,7 +108,7 @@
 /irp restore Steve
 ```
 
-:::warning 恢复前确认
+::: warning 恢复前确认
 恢复会覆盖玩家当前物品状态。先让玩家停止交易与丢弃物品，确认备份时间点后再执行；必要时配合 `/invsee` 预先核对。
 :::
 
@@ -130,7 +130,7 @@
 /v
 ```
 
-:::info
+::: info
 - 隐身玩家对普通玩家不可见；拥有 `vanishpp.see` 的管理员可以看到隐身同事。
 - 离线玩家再次上线时，请确认隐身状态符合值班预期。
 :::
@@ -144,7 +144,7 @@
 /maintenance off
 ```
 
-:::warning 仅服主/OP 执行
+::: warning 仅服主/OP 执行
 当前 `admin` 组未授予 `maintenance.*` 权限，开关维护模式需由服主通过 OP/RCON 操作。开启前请通过 QQ 群等渠道提前公告。
 :::
 
@@ -158,7 +158,7 @@
 | `/grim verbose` | 开关详细调试输出 |
 | `/grimac <子命令>` | 完整命令别名入口 |
 
-:::tip 告警处理
+::: tip 告警处理
 - 收到告警后结合 `/co lookup`、玩家行为与录屏/日志综合判断，避免仅凭单次告警处罚。
 - `verbose` 输出量大，仅在排查特定玩家时短时开启，结束后关闭。
 - 需要更细的检测数据核对时，交由服主查看后台日志。
@@ -178,6 +178,6 @@ TPS、MSPT、内存与延迟监控；可在 Tab、BossBar、ActionBar 显示。
 | `/tabtps toggle bossbar` | 开关 BossBar 显示 | 显示配置权限 |
 | `/tabtps reload` | 重载配置 | `tabtps.reload` |
 
-:::info 权限说明
+::: info 权限说明
 `admin` 组未单独配置 `tabtps.*` 节点。若游戏内无法使用上述命令，请使用 `/lp user <玩家名> permission check tabtps.tps`（**OP/RCON**）确认，或由服主授予相应节点。
 :::

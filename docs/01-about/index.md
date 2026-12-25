@@ -27,7 +27,7 @@ flowchart LR
     Bot --> Group["QQ 交流群"]
 ```
 
-:::info 当前仅支持 Java 版
+::: info 当前仅支持 Java 版
 服务器当前未部署基岩版跨服（Geyser / Floodgate），请使用 Java 版客户端，并通过 `authlib-injector` 配置外置登录后进入。
 :::
 
