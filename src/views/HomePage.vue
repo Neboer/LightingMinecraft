@@ -152,6 +152,23 @@ async function copyToClipboard(content, key) {
             {{ copiedStatus.server ? "已复制服务器地址" : "复制服务器地址" }}
           </button>
           <a
+            class="btn btn-primary"
+            href="https://ldmc-bluemap.neboer.site/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <font-awesome-icon
+              :icon="['fas', 'map']"
+              aria-hidden="true"
+            />
+            BlueMap 地图
+            <font-awesome-icon
+              :icon="['fas', 'up-right-from-square']"
+              class="btn__external"
+              aria-hidden="true"
+            />
+          </a>
+          <a
             class="btn btn-secondary"
             href="https://ldmc-skin.neboer.site"
             target="_blank"
@@ -184,7 +201,7 @@ async function copyToClipboard(content, key) {
               class="hero-meta__java"
               aria-hidden="true"
             />
-            Minecraft 26.3 纯 Java
+            Minecraft 26.3 Java
           </span>
         </div>
       </div>
@@ -323,6 +340,108 @@ async function copyToClipboard(content, key) {
               </span>
             </button>
 
+            <button
+              type="button"
+              class="info-card info-card--action tone-sky"
+              :class="{ 'is-copied': copiedStatus.sheffy }"
+              @click="
+                copyToClipboard('ldmc-sheffy.neboer.site:25575', 'sheffy')
+              "
+            >
+              <span class="info-card__top">
+                <span class="icon-badge">
+                  <font-awesome-icon
+                    :icon="['fas', 'server']"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span
+                  class="copy-chip"
+                  :class="{ 'is-copied': copiedStatus.sheffy }"
+                  aria-live="polite"
+                >
+                  <font-awesome-icon
+                    :icon="['fas', copiedStatus.sheffy ? 'check' : 'copy']"
+                    aria-hidden="true"
+                  />
+                  {{ copiedStatus.sheffy ? "已复制" : "点击复制" }}
+                </span>
+              </span>
+              <span class="info-card__label">备用地址 (IPv4)</span>
+              <span class="info-card__value">ldmc-sheffy.neboer.site:25575</span>
+              <span class="info-card__hint">
+                {{
+                  copiedStatus.sheffy
+                    ? "备用 IPv4 地址已复制到剪贴板"
+                    : "点击卡片复制备用 IPv4 地址"
+                }}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="info-card info-card--action tone-violet"
+              :class="{ 'is-copied': copiedStatus.sheffy6 }"
+              @click="
+                copyToClipboard('ldmc-sheffy6.neboer.site:25575', 'sheffy6')
+              "
+            >
+              <span class="info-card__top">
+                <span class="icon-badge">
+                  <font-awesome-icon
+                    :icon="['fas', 'server']"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span
+                  class="copy-chip"
+                  :class="{ 'is-copied': copiedStatus.sheffy6 }"
+                  aria-live="polite"
+                >
+                  <font-awesome-icon
+                    :icon="['fas', copiedStatus.sheffy6 ? 'check' : 'copy']"
+                    aria-hidden="true"
+                  />
+                  {{ copiedStatus.sheffy6 ? "已复制" : "点击复制" }}
+                </span>
+              </span>
+              <span class="info-card__label">备用地址 (IPv6)</span>
+              <span class="info-card__value">ldmc-sheffy6.neboer.site:25575</span>
+              <span class="info-card__hint">
+                {{
+                  copiedStatus.sheffy6
+                    ? "备用 IPv6 地址已复制到剪贴板"
+                    : "点击卡片复制备用 IPv6 地址"
+                }}
+              </span>
+            </button>
+
+            <a
+              class="info-card info-card--action tone-emerald"
+              href="https://ldmc-bluemap.neboer.site/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="info-card__top">
+                <span class="icon-badge">
+                  <font-awesome-icon
+                    :icon="['fas', 'map']"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span class="copy-chip">
+                  <font-awesome-icon
+                    :icon="['fas', 'up-right-from-square']"
+                    aria-hidden="true"
+                  />
+                  打开地图
+                </span>
+              </span>
+              <span class="info-card__label">在线地图 (BlueMap)</span>
+              <span class="info-card__value">ldmc-bluemap.neboer.site</span>
+              <span class="info-card__hint">点击查看实时世界与公开地标</span>
+            </a>
+
             <div class="info-card info-card--static tone-emerald">
               <span class="info-card__top">
                 <span class="icon-badge">
@@ -340,8 +459,8 @@ async function copyToClipboard(content, key) {
                 </span>
               </span>
               <span class="info-card__label">游戏版本</span>
-              <span class="info-card__value">Minecraft 26.3 纯 Java</span>
-              <span class="info-card__hint">使用纯 Java 客户端即可加入</span>
+              <span class="info-card__value">Minecraft 26.3 Java</span>
+              <span class="info-card__hint">使用 Java 客户端即可加入</span>
             </div>
 
             <button

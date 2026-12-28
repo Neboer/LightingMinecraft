@@ -35,6 +35,7 @@ import {
   faShieldHalved,
   faComments,
   faCalendarDays,
+  faMap,
 } from "@fortawesome/free-solid-svg-icons";
 import { faQq, faJava } from "@fortawesome/free-brands-svg-icons";
 
@@ -63,6 +64,7 @@ library.add(
   faShieldHalved,
   faComments,
   faCalendarDays,
+  faMap,
   faJava
 );
 

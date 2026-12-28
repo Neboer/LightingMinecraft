@@ -45,6 +45,7 @@ export default withMermaid({
                         { text: "权限说明", link: "/02-player-guide/permissions-overview" },
                         { text: "家园与传送", link: "/02-player-guide/homes-and-teleport" },
                         { text: "领地与锁箱", link: "/02-player-guide/dominion-and-locks" },
+                        { text: "挂机（AFK）", link: "/02-player-guide/afk" },
                         { text: "娱乐与网页功能", link: "/02-player-guide/fun-and-web" }
                     ]
                 }
